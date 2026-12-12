@@ -417,7 +417,7 @@ function createOverlayElement(element) {
   overlay.className =
     "font-size-overlay " +
     (info.fromAuthor ? "font-size-overlay--author" : "font-size-overlay--fallback");
-  overlay.textContent = info.fromAuthor ? info.text : info.text + " (算出)";
+  overlay.textContent = info.fromAuthor ? info.text : info.text + " " + chrome.i18n.getMessage("computedSuffix");
   overlay.setAttribute("aria-hidden", "true");
   return overlay;
 }
@@ -495,7 +495,7 @@ function showMouseOverlay(element, event) {
   mouseOverlayElement.className =
     "font-size-mouse-overlay " +
     (info.fromAuthor ? "font-size-overlay--author" : "font-size-overlay--fallback");
-  mouseOverlayElement.textContent = info.fromAuthor ? info.text : info.text + " (算出)";
+  mouseOverlayElement.textContent = info.fromAuthor ? info.text : info.text + " " + chrome.i18n.getMessage("computedSuffix");
   const x = event.clientX + 10;
   const y = event.clientY - 28;
   mouseOverlayElement.style.left = x + "px";

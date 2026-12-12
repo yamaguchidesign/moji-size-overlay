@@ -93,13 +93,13 @@ async function toggleExtension(enabled) {
   try {
     if (enabled) {
       if (!canUseSitePermission(currentTab.url)) {
-        statusText.textContent = "このページでは利用できません（http/https のページでお試しください）";
+        statusText.textContent = chrome.i18n.getMessage("statusUnsupported");
         statusText.style.color = "#d32f2f";
         return;
       }
       const granted = await requestHostPermissionForCurrentTab();
       if (!granted) {
-        statusText.textContent = "このサイトで使うには許可が必要です。もう一度オンにしてください。";
+        statusText.textContent = chrome.i18n.getMessage("statusPermissionDenied");
         statusText.style.color = "#ff9800";
         return;
       }
@@ -111,10 +111,10 @@ async function toggleExtension(enabled) {
       });
       try {
         await chrome.tabs.sendMessage(currentTab.id, { action: "ping" });
-        statusText.textContent = "オーバーレイ表示が有効です";
+        statusText.textContent = chrome.i18n.getMessage("statusEnabled");
         statusText.style.color = "#e65100";
       } catch (error) {
-        statusText.textContent = "設定を保存しました。表示されない場合はページを再読み込みしてください。";
+        statusText.textContent = chrome.i18n.getMessage("statusSavedReload");
         statusText.style.color = "#ff9800";
       }
       updateUI(true);
@@ -132,12 +132,12 @@ async function toggleExtension(enabled) {
         action: "unregisterOrigin",
         origin: getSiteKey(currentTab.url),
       });
-      statusText.textContent = "オーバーレイ表示が無効です";
+      statusText.textContent = chrome.i18n.getMessage("statusDisabled");
       statusText.style.color = "#666";
       updateUI(false);
     }
   } catch (storageError) {
-    statusText.textContent = "エラー: 設定の保存に失敗しました";
+    statusText.textContent = chrome.i18n.getMessage("statusSaveError");
     statusText.style.color = "#d32f2f";
   }
 }
@@ -178,15 +178,15 @@ async function changeMode(mode) {
     });
 
     if (response && response.success) {
-      const modeText = mode === "all_and_mouse" ? "全表示 + マウスオーバー" : "マウスオーバーのみ";
-      statusText.textContent = "モードを変更しました (" + modeText + ")";
+      const modeText = mode === "all_and_mouse" ? chrome.i18n.getMessage("modeAllAndMouse") : chrome.i18n.getMessage("modeMouseOnly");
+      statusText.textContent = chrome.i18n.getMessage("statusModeChanged", [modeText]);
       statusText.style.color = "#e65100";
     } else {
-      statusText.textContent = "モード変更に失敗しました";
+      statusText.textContent = chrome.i18n.getMessage("statusModeFailed");
       statusText.style.color = "#d32f2f";
     }
   } catch (error) {
-    statusText.textContent = "エラー: ページを再読み込みするか、このサイトで拡張をオンにしてください";
+    statusText.textContent = chrome.i18n.getMessage("statusModeError");
     statusText.style.color = "#d32f2f";
   }
 }
@@ -202,7 +202,7 @@ async function initialize() {
     currentTab = await getCurrentTab();
 
     if (!currentTab) {
-      statusText.textContent = "タブが見つかりません";
+      statusText.textContent = chrome.i18n.getMessage("statusNoTab");
       statusText.style.color = "#d32f2f";
       return;
     }
@@ -223,7 +223,7 @@ async function initialize() {
 
     if (storedOn && !hasPerm && canUseSitePermission(currentTab.url)) {
       statusText.textContent =
-        "このサイトでは以前オンにしていました。再度オンにすると、サイトごとの許可を求められます。";
+        chrome.i18n.getMessage("statusWasOn");
       statusText.style.color = "#ff9800";
       return;
     }
@@ -231,24 +231,24 @@ async function initialize() {
     try {
       await chrome.tabs.sendMessage(currentTab.id, { action: "ping" });
       if (status.enabled) {
-        const modeText = status.mode === "all_and_mouse" ? "全表示 + マウスオーバー" : "マウスオーバーのみ";
-        statusText.textContent = "オーバーレイ表示が有効です (" + modeText + ")";
+        const modeText = status.mode === "all_and_mouse" ? chrome.i18n.getMessage("modeAllAndMouse") : chrome.i18n.getMessage("modeMouseOnly");
+        statusText.textContent = chrome.i18n.getMessage("statusEnabledMode", [modeText]);
         statusText.style.color = "#e65100";
       } else {
-        statusText.textContent = "オーバーレイ表示が無効です";
+        statusText.textContent = chrome.i18n.getMessage("statusDisabled");
         statusText.style.color = "#666";
       }
     } catch (error) {
       if (status.enabled) {
-        statusText.textContent = "設定は有効ですが、表示するにはページを再読み込みしてください";
+        statusText.textContent = chrome.i18n.getMessage("statusEnabledReload");
         statusText.style.color = "#ff9800";
       } else {
-        statusText.textContent = "オーバーレイ表示が無効です";
+        statusText.textContent = chrome.i18n.getMessage("statusDisabled");
         statusText.style.color = "#666";
       }
     }
   } catch (error) {
-    statusText.textContent = "エラー: ページを再読み込みしてください";
+    statusText.textContent = chrome.i18n.getMessage("statusReloadError");
     statusText.style.color = "#d32f2f";
   }
 }

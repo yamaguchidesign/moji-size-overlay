@@ -1,0 +1,99 @@
+{
+  "extName": {
+    "message": "Font Size Overlay - Show CSS font-size on Page"
+  },
+  "extDescription": {
+    "message": "Show the CSS font-size (rem, em, %, px) of text right on the page. Label everything at once or inspect on hover."
+  },
+  "popupTitle": {
+    "message": "Font Size Overlay"
+  },
+  "popupSubtitle": {
+    "message": "Show CSS font-size values"
+  },
+  "toggleLabel": {
+    "message": "Show overlay"
+  },
+  "modeLabel": {
+    "message": "Display mode"
+  },
+  "modeAllAndMouse": {
+    "message": "Show all + hover"
+  },
+  "modeMouseOnly": {
+    "message": "Hover only"
+  },
+  "howToTitle": {
+    "message": "How to use"
+  },
+  "howTo1": {
+    "message": "When on, a label appears next to every element that directly contains text, showing the font-size written in the stylesheet or inline style (including the size taken from the font shorthand)."
+  },
+  "howTo2": {
+    "message": "If the value comes only from inheritance, or an external stylesheet cannot be read (cross-origin), the computed value is shown with \"(computed)\" appended."
+  },
+  "howToNoteLabel": {
+    "message": "Note:"
+  },
+  "howToNote": {
+    "message": "Settings are saved per site (origin). It is off by default on a site you open for the first time. When you turn it on, the browser asks for permission for that site only; the extension never has standing access to all sites."
+  },
+  "statusLoading": {
+    "message": "Loading..."
+  },
+  "computedSuffix": {
+    "message": "(computed)"
+  },
+  "statusUnsupported": {
+    "message": "Not available on this page. Try an http/https page."
+  },
+  "statusPermissionDenied": {
+    "message": "Permission is needed to use this on this site. Turn it on again."
+  },
+  "statusEnabled": {
+    "message": "Overlay is on"
+  },
+  "statusSavedReload": {
+    "message": "Settings saved. If nothing appears, reload the page."
+  },
+  "statusDisabled": {
+    "message": "Overlay is off"
+  },
+  "statusSaveError": {
+    "message": "Error: could not save settings"
+  },
+  "statusModeChanged": {
+    "message": "Mode changed ($mode$)",
+    "placeholders": {
+      "mode": {
+        "content": "$1"
+      }
+    }
+  },
+  "statusModeFailed": {
+    "message": "Could not change the mode"
+  },
+  "statusModeError": {
+    "message": "Error: reload the page, or turn the extension on for this site"
+  },
+  "statusNoTab": {
+    "message": "Tab not found"
+  },
+  "statusWasOn": {
+    "message": "You had this on for this site before. Turn it on again and the browser will ask for permission for this site."
+  },
+  "statusEnabledMode": {
+    "message": "Overlay is on ($mode$)",
+    "placeholders": {
+      "mode": {
+        "content": "$1"
+      }
+    }
+  },
+  "statusEnabledReload": {
+    "message": "Enabled, but reload the page to show it"
+  },
+  "statusReloadError": {
+    "message": "Error: reload the page"
+  }
+}

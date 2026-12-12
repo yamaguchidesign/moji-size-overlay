@@ -1,0 +1,99 @@
+{
+  "extName": {
+    "message": "文字サイズオーバーレイ"
+  },
+  "extDescription": {
+    "message": "ページ上のテキスト付近に、CSSで指定されたfont-sizeの文字列を表示します"
+  },
+  "popupTitle": {
+    "message": "文字サイズオーバーレイ"
+  },
+  "popupSubtitle": {
+    "message": "CSSの font-size 指定を表示"
+  },
+  "toggleLabel": {
+    "message": "オーバーレイ表示"
+  },
+  "modeLabel": {
+    "message": "表示モード"
+  },
+  "modeAllAndMouse": {
+    "message": "全表示 + マウスオーバー"
+  },
+  "modeMouseOnly": {
+    "message": "マウスオーバーのみ"
+  },
+  "howToTitle": {
+    "message": "使い方"
+  },
+  "howTo1": {
+    "message": "ONにすると、直下にテキストノードがある要素の近くに、スタイルシートやインラインに書かれた font-size（および font の略記から取れるサイズ）を表示します。"
+  },
+  "howTo2": {
+    "message": "外部CSSがクロスオリジンで読めない場合や継承のみのときは、算出値の末尾に「(算出)」と付きます。"
+  },
+  "howToNoteLabel": {
+    "message": "注意:"
+  },
+  "howToNote": {
+    "message": "設定はサイト（オリジン）ごとに保存されます。初めて開くサイトでは既定でOFFです。ONにすると、そのサイトだけへの権限をブラウザが確認します（全サイトへの常時アクセスはしません）。"
+  },
+  "statusLoading": {
+    "message": "読み込み中..."
+  },
+  "computedSuffix": {
+    "message": "(算出)"
+  },
+  "statusUnsupported": {
+    "message": "このページでは利用できません（http/https のページでお試しください）"
+  },
+  "statusPermissionDenied": {
+    "message": "このサイトで使うには許可が必要です。もう一度オンにしてください。"
+  },
+  "statusEnabled": {
+    "message": "オーバーレイ表示が有効です"
+  },
+  "statusSavedReload": {
+    "message": "設定を保存しました。表示されない場合はページを再読み込みしてください。"
+  },
+  "statusDisabled": {
+    "message": "オーバーレイ表示が無効です"
+  },
+  "statusSaveError": {
+    "message": "エラー: 設定の保存に失敗しました"
+  },
+  "statusModeChanged": {
+    "message": "モードを変更しました ($mode$)",
+    "placeholders": {
+      "mode": {
+        "content": "$1"
+      }
+    }
+  },
+  "statusModeFailed": {
+    "message": "モード変更に失敗しました"
+  },
+  "statusModeError": {
+    "message": "エラー: ページを再読み込みするか、このサイトで拡張をオンにしてください"
+  },
+  "statusNoTab": {
+    "message": "タブが見つかりません"
+  },
+  "statusWasOn": {
+    "message": "このサイトでは以前オンにしていました。再度オンにすると、サイトごとの許可を求められます。"
+  },
+  "statusEnabledMode": {
+    "message": "オーバーレイ表示が有効です ($mode$)",
+    "placeholders": {
+      "mode": {
+        "content": "$1"
+      }
+    }
+  },
+  "statusEnabledReload": {
+    "message": "設定は有効ですが、表示するにはページを再読み込みしてください"
+  },
+  "statusReloadError": {
+    "message": "エラー: ページを再読み込みしてください"
+  }
+}
