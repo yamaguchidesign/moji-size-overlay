@@ -1,4 +1,13 @@
 {
   "itemId": "hdjmbkgdklmomiilbckemgaknlkgbblb",
-  "include": ["manifest.json", "background.js", "content.js", "content.css", "popup.html", "popup.js"]
+  "include": [
+    "manifest.json",
+    "background.js",
+    "content.js",
+    "content.css",
+    "popup.html",
+    "popup.js",
+    "i18n.js",
+    "_locales"
+  ]
 }
