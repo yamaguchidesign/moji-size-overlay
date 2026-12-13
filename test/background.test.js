@@ -5,7 +5,7 @@ const fs = require("fs");
 const path = require("path");
 const { load } = require("./helpers");
 
-const b = load("background.js", ["originToMatchPattern", "scriptIdForOrigin", "isHttpOrigin"]);
+const b = load("background.js", ["originToMatchPattern", "scriptIdForOrigin", "legacyScriptIdForOrigin", "isHttpOrigin"]);
 
 test("http/https の origin だけを許可する", () => {
   assert.equal(b.isHttpOrigin("https://example.com"), true);
@@ -35,6 +35,19 @@ test("別の origin は別の ID になる（http/https・ポート違い）", (
     "https://example.com", "http://example.com", "https://example.com:8080", "https://example-com.jp", "https://example.com.jp",
   ].map(b.scriptIdForOrigin);
   assert.equal(new Set(ids).size, ids.length);
+});
+
+test("長い origin でも別の origin は別の ID（200 文字以内）", () => {
+  const a = b.scriptIdForOrigin("https://" + "a".repeat(300) + ".com");
+  const c = b.scriptIdForOrigin("https://" + "a".repeat(300) + ".org");
+  assert.notEqual(a, c);
+  assert.ok(a.length <= 200 && c.length <= 200);
+  assert.match(a, /^fs-[a-zA-Z0-9_]+$/);
+});
+
+test("旧 ID は衝突していた（移行で旧 ID を外す根拠）", () => {
+  assert.equal(b.legacyScriptIdForOrigin("https://example-com.jp"), b.legacyScriptIdForOrigin("https://example.com.jp"));
+  assert.notEqual(b.scriptIdForOrigin("https://example-com.jp"), b.legacyScriptIdForOrigin("https://example-com.jp"));
 });
 
 test("manifest: 拡張が使う権限に広範囲ホストが無い", () => {

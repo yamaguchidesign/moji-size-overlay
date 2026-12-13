@@ -75,7 +75,7 @@ function buildFontSizeRuleCache() {
 
 function extractFontSizeFromShorthand(fontVal) {
   const m = fontVal.match(
-    /\b(\d+(\.\d+)?(px|rem|em|%|cap|ch|ex|ic|lh|rlh|vw|vh|vmin|vmax|pt|pc|in|cm|mm|q))\b/i
+    /\b(\d+(\.\d+)?(%|(?:px|rem|em|cap|ch|ex|ic|lh|rlh|vw|vh|vmin|vmax|pt|pc|in|cm|mm|q)\b))/i
   );
   return m ? m[1] : "";
 }
@@ -173,12 +173,14 @@ function selectorSpecificity(selector) {
     if (/^:not\(/i.test(p)) continue;
     b++;
   }
-  const cMatches = s.match(/(^|[\s>+~,#])(\*|[a-zA-Z][a-zA-Z0-9]*)/g) || [];
-  let c = 0;
-  for (let j = 0; j < cMatches.length; j++) {
-    const token = cMatches[j].replace(/^[\s>+~,#]+/, "").trim();
-    if (token && token !== "*" && !/^#[a-zA-Z_]/.test(token)) c++;
-  }
+  // 要素セレクタは、id・クラス・属性・擬似クラスを除いた残りから数える
+  const rest = s
+    .replace(/#[a-zA-Z_][\w-]*/g, " ")
+    .replace(/\.[a-zA-Z_][\w-]*/g, " ")
+    .replace(/\[[^\]]*\]/g, " ")
+    .replace(/::?[a-zA-Z-][\w-]*(\([^)]*\))?/g, " ");
+  const cMatches = rest.match(/(^|[\s>+~,])[a-zA-Z][a-zA-Z0-9]*/g) || [];
+  const c = cMatches.length;
   return [a, b, c];
 }
 
