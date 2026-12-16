@@ -143,6 +143,7 @@ async function toggleExtension(enabled) {
 }
 
 function updateUI(enabled) {
+  toggleSwitch.setAttribute("aria-checked", enabled ? "true" : "false");
   if (enabled) {
     toggleSwitch.classList.add("active");
   } else {
@@ -195,6 +196,13 @@ toggleSwitch.addEventListener("click", async function () {
   const isCurrentlyActive = toggleSwitch.classList.contains("active");
   const newState = !isCurrentlyActive;
   await toggleExtension(newState);
+});
+
+toggleSwitch.addEventListener("keydown", function (e) {
+  if (e.key === " " || e.key === "Enter") {
+    e.preventDefault();
+    toggleSwitch.click();
+  }
 });
 
 async function initialize() {

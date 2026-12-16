@@ -6,8 +6,8 @@ const { load } = require("./helpers");
 const c = load("content.js", [
   "extractFontSizeFromShorthand", "findMatchingClosingParen", "splitVarInnerArgs",
   "selectorSpecificity", "compareSpecificity", "calculateOverlayPosition",
-  "isOverlapping", "getSiteKey", "OVERLAY_POSITIONS",
-]);
+  "isOverlapping", "getSiteKey", "OVERLAY_POSITIONS", "isOnlyOwnMutations",
+], { Node: { ELEMENT_NODE: 1, TEXT_NODE: 3 } });
 
 test("font ショートハンドから文字サイズを取り出す", () => {
   const f = c.extractFontSizeFromShorthand;
@@ -96,4 +96,18 @@ test("サイトキーは origin（パス・クエリを落とす）", () => {
   assert.equal(f("https://example.com/a/b?x=1#h"), "https://example.com");
   assert.equal(f("http://localhost:3000/x"), "http://localhost:3000");
   assert.equal(f("not a url"), "not a url");
+});
+
+test("自分のオーバーレイだけの変化は再描画の引き金にしない（無限ループ防止）", () => {
+  const el = (cls) => ({ nodeType: 1, classList: { contains: (x) => x === cls } });
+  const own = el("font-size-overlay");
+  const mouse = el("font-size-mouse-overlay");
+  const page = el("hero");
+  const f = c.isOnlyOwnMutations;
+  assert.equal(f([{ type: "childList", target: page, addedNodes: [own], removedNodes: [] }]), true);
+  assert.equal(f([{ type: "attributes", target: mouse }]), true);
+  assert.equal(f([{ type: "childList", target: mouse, addedNodes: [{ nodeType: 3 }], removedNodes: [] }]), true);
+  assert.equal(f([{ type: "childList", target: page, addedNodes: [page], removedNodes: [] }]), false);
+  assert.equal(f([{ type: "attributes", target: page }]), false);
+  assert.equal(f([{ type: "childList", target: page, addedNodes: [own, page], removedNodes: [] }]), false);
 });

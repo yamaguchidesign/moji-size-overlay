@@ -544,15 +544,55 @@ function onMouseMoveCapture(event) {
   updateMouseOverlayPosition(event);
 }
 
+let scrollTimer = null;
+let mutationTimer = null;
+
 function onScrollOrResize() {
-  if (isOverlayEnabled) showAllOverlays();
+  if (!isOverlayEnabled) return;
+  if (scrollTimer) clearTimeout(scrollTimer);
+  scrollTimer = setTimeout(function () {
+    scrollTimer = null;
+    if (isOverlayEnabled) showAllOverlays();
+  }, 150);
 }
 
-function onMutations() {
-  if (isOverlayEnabled) {
-    resetFontSizeRuleCache();
-    setTimeout(showAllOverlays, 120);
+function isOwnOverlayNode(node) {
+  return !!(
+    node &&
+    node.nodeType === Node.ELEMENT_NODE &&
+    node.classList &&
+    (node.classList.contains("font-size-overlay") ||
+      node.classList.contains("font-size-mouse-overlay"))
+  );
+}
+
+// 自分で足した・動かしたオーバーレイだけの変化は無視する（再描画の無限ループを防ぐ）
+function isOnlyOwnMutations(records) {
+  for (let i = 0; i < records.length; i++) {
+    const r = records[i];
+    if (r.type === "attributes") {
+      if (!isOwnOverlayNode(r.target)) return false;
+      continue;
+    }
+    if (isOwnOverlayNode(r.target)) continue;
+    const nodes = Array.prototype.slice.call(r.addedNodes).concat(Array.prototype.slice.call(r.removedNodes));
+    if (nodes.length === 0) return false;
+    for (let j = 0; j < nodes.length; j++) {
+      if (!isOwnOverlayNode(nodes[j])) return false;
+    }
   }
+  return true;
+}
+
+function onMutations(records) {
+  if (!isOverlayEnabled) return;
+  if (records && isOnlyOwnMutations(records)) return;
+  resetFontSizeRuleCache();
+  if (mutationTimer) clearTimeout(mutationTimer);
+  mutationTimer = setTimeout(function () {
+    mutationTimer = null;
+    showAllOverlays();
+  }, 120);
 }
 
 function addEventListeners() {
@@ -590,6 +630,14 @@ function removeEventListeners() {
     if (mutationObserver) {
       mutationObserver.disconnect();
       mutationObserver = null;
+    }
+    if (scrollTimer) {
+      clearTimeout(scrollTimer);
+      scrollTimer = null;
+    }
+    if (mutationTimer) {
+      clearTimeout(mutationTimer);
+      mutationTimer = null;
     }
     listenersAttached = false;
   }
