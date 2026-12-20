@@ -1,9 +1,9 @@
 {
   "extName": {
-    "message": "Font Size Overlay - Show CSS font-size on Page"
+    "message": "Font Size Overlay: See CSS font-size on Page"
   },
   "extDescription": {
-    "message": "Show the CSS font-size (rem, em, %, px) of text right on the page. Label everything at once or inspect on hover."
+    "message": "See the font-size written in the CSS (rem, em, %, px) next to the text. Label the whole page at once or one element on hover."
   },
   "popupTitle": {
     "message": "Font Size Overlay"
@@ -27,28 +27,28 @@
     "message": "How to use"
   },
   "howTo1": {
-    "message": "When on, a label appears next to every element that directly contains text, showing the font-size written in the stylesheet or inline style (including the size taken from the font shorthand)."
+    "message": "When it's on, each element that directly contains text gets a label with the font-size from its stylesheet or inline style, including sizes set with the font shorthand."
   },
   "howTo2": {
-    "message": "If the value comes only from inheritance, or an external stylesheet cannot be read (cross-origin), the computed value is shown with \"(computed)\" appended."
+    "message": "If the size is only inherited, or a cross-origin stylesheet can't be read, the label shows the computed value followed by \"(computed)\"."
   },
   "howToNoteLabel": {
     "message": "Note:"
   },
   "howToNote": {
-    "message": "Settings are saved per site (origin). It is off by default on a site you open for the first time. When you turn it on, the browser asks for permission for that site only; the extension never has standing access to all sites."
+    "message": "The overlay stays off on a new site until you turn it on, and the setting is saved for each site (origin). When you turn it on, Chrome asks for permission for that site only. The extension never has access to all sites."
   },
   "statusLoading": {
-    "message": "Loading..."
+    "message": "Loading…"
   },
   "computedSuffix": {
     "message": "(computed)"
   },
   "statusUnsupported": {
-    "message": "Not available on this page. Try an http/https page."
+    "message": "Not available on this page. Open an http or https page and try again."
   },
   "statusPermissionDenied": {
-    "message": "Permission is needed to use this on this site. Turn it on again."
+    "message": "Permission wasn't granted for this site. Turn the overlay on again to allow it."
   },
   "statusEnabled": {
     "message": "Overlay is on"
@@ -60,10 +60,10 @@
     "message": "Overlay is off"
   },
   "statusSaveError": {
-    "message": "Error: could not save settings"
+    "message": "Couldn't save settings"
   },
   "statusModeChanged": {
-    "message": "Mode changed ($mode$)",
+    "message": "Display mode: $mode$",
     "placeholders": {
       "mode": {
         "content": "$1"
@@ -71,16 +71,16 @@
     }
   },
   "statusModeFailed": {
-    "message": "Could not change the mode"
+    "message": "Couldn't change the display mode"
   },
   "statusModeError": {
-    "message": "Error: reload the page, or turn the extension on for this site"
+    "message": "Couldn't reach the page. Reload it, or turn the overlay on for this site."
   },
   "statusNoTab": {
     "message": "Tab not found"
   },
   "statusWasOn": {
-    "message": "You had this on for this site before. Turn it on again and the browser will ask for permission for this site."
+    "message": "This site was on before, but its permission was removed. Turn the overlay on again to allow it."
   },
   "statusEnabledMode": {
     "message": "Overlay is on ($mode$)",
@@ -91,9 +91,9 @@
     }
   },
   "statusEnabledReload": {
-    "message": "Enabled, but reload the page to show it"
+    "message": "Overlay is on. Reload the page to see the labels."
   },
   "statusReloadError": {
-    "message": "Error: reload the page"
+    "message": "Something went wrong. Reload the page."
   }
 }
