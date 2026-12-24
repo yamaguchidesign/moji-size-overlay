@@ -21,6 +21,14 @@ function resetFontSizeRuleCache() {
   ruleWalkOrder = 0;
 }
 
+function mediaRuleApplies(mediaText) {
+  try {
+    return window.matchMedia(mediaText).matches;
+  } catch (e) {
+    return true;
+  }
+}
+
 function walkCssRules(ruleList, visitor) {
   if (!ruleList) return;
   for (let i = 0; i < ruleList.length; i++) {
@@ -28,6 +36,8 @@ function walkCssRules(ruleList, visitor) {
     if (rule.type === CSSRule.STYLE_RULE) {
       visitor(rule);
     } else if (rule.cssRules) {
+      // 今の画面に当てはまらない @media の中のルールは、効いていないので数えない
+      if (rule.media && !mediaRuleApplies(rule.media.mediaText)) continue;
       walkCssRules(rule.cssRules, visitor);
     }
   }
@@ -160,9 +170,47 @@ function resolveVarFontSizeForDisplay(rawFontSize, element) {
   return { text: expanded.trim(), usedComputedFallback: false };
 }
 
+// :where() は詳細度 0。:is() / :not() は引数のうち一番大きいものの詳細度になる。
+// それらを取り除いた文字列と、引数ぶんの詳細度（[a,b,c]）を返す。
+function extractFunctionalPseudos(s) {
+  const extra = [0, 0, 0];
+  for (;;) {
+    const m = /:(where|is|not|matches|-webkit-any)\(/i.exec(s);
+    if (!m) break;
+    const open = m.index + m[0].length - 1;
+    const close = findMatchingClosingParen(s, open);
+    if (close < 0) break;
+    const inner = s.slice(open + 1, close);
+    if (m[1].toLowerCase() !== "where") {
+      let best = [0, 0, 0];
+      let depth = 0;
+      let start = 0;
+      const parts = [];
+      for (let i = 0; i <= inner.length; i++) {
+        const ch = inner[i];
+        if (ch === "(" || ch === "[") depth++;
+        else if (ch === ")" || ch === "]") depth--;
+        else if ((ch === "," && depth === 0) || i === inner.length) {
+          parts.push(inner.slice(start, i));
+          start = i + 1;
+        }
+      }
+      for (let k = 0; k < parts.length; k++) {
+        const sp = selectorSpecificity(parts[k]);
+        if (compareSpecificity(sp, best) > 0) best = sp;
+      }
+      for (let k = 0; k < 3; k++) extra[k] += best[k];
+    }
+    s = s.slice(0, m.index) + " " + s.slice(close + 1);
+  }
+  return { rest: s, extra: extra };
+}
+
 function selectorSpecificity(selector) {
   let s = selector.replace(/"[^"\\]*(?:\\.[^"\\]*)*"|'[^'\\]*(?:\\.[^'\\]*)*'/g, "");
   s = s.replace(/\/\*[\s\S]*?\*\//g, "");
+  const fp = extractFunctionalPseudos(s);
+  s = fp.rest;
   const a = (s.match(/#[a-zA-Z_][\w-]*/g) || []).length;
   let b = 0;
   b += (s.match(/\.[a-zA-Z_][\w-]*/g) || []).length;
@@ -181,7 +229,7 @@ function selectorSpecificity(selector) {
     .replace(/::?[a-zA-Z-][\w-]*(\([^)]*\))?/g, " ");
   const cMatches = rest.match(/(^|[\s>+~,])[a-zA-Z][a-zA-Z0-9]*/g) || [];
   const c = cMatches.length;
-  return [a, b, c];
+  return [a + fp.extra[0], b + fp.extra[1], c + fp.extra[2]];
 }
 
 function compareSpecificity(a, b) {
